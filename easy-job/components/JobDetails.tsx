@@ -1,6 +1,6 @@
- 'use client'
+'use client'
 import { useState, useEffect } from 'react';
-import { useRouter } from 'next/router';
+import { useParams } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 
 interface Job {
@@ -16,8 +16,7 @@ interface Job {
 }
 
 const JobDetails: React.FC = () => {
-  const router = useRouter();
-  const { jobId } = router.query;
+  const { jobId } = useParams<{ jobId: string }>();
   const [job, setJob] = useState<Job | null>(null);
   const [loading, setLoading] = useState(true);
 
